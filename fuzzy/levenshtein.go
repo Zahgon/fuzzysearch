@@ -8,38 +8,8 @@ package fuzzy
 // This implemention is optimized to use O(min(m,n)) space and is based on the
 // optimized C version found here:
 // http://en.wikibooks.org/wiki/Algorithm_implementation/Strings/Levenshtein_distance#C
-func LevenshteinDistance(s, t string) int {
-	r1, r2 := []rune(s), []rune(t)
-	column := make([]int, 1, 64)
+func LevenshteinDistance(s, t string) int { _ = "STUB: not implemented"; return 0 }
 
-	for y := 1; y <= len(r1); y++ {
-		column = append(column, y)
-	}
+func min2(a, b int) int { _ = "STUB: not implemented"; return 0 }
 
-	for x := 1; x <= len(r2); x++ {
-		column[0] = x
-
-		for y, lastDiag := 1, x-1; y <= len(r1); y++ {
-			oldDiag := column[y]
-			cost := 0
-			if r1[y-1] != r2[x-1] {
-				cost = 1
-			}
-			column[y] = min(column[y]+1, column[y-1]+1, lastDiag+cost)
-			lastDiag = oldDiag
-		}
-	}
-
-	return column[len(r1)]
-}
-
-func min2(a, b int) int {
-	if a < b {
-		return a
-	}
-	return b
-}
-
-func min(a, b, c int) int {
-	return min2(min2(a, b), c)
-}
+func min(a, b, c int) int { _ = "STUB: not implemented"; return 0 }
